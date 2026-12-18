@@ -172,3 +172,22 @@ while (running)
         Console.WriteLine("Invalid choice. Please enter 1, 2, 3 or 4.");
     }
 }
+
+// ========== 1.5 SESSION SUMMARY ==========
+string balanceStatus = "Unchanged";
+if (balance > openingBalance)
+{
+    balanceStatus = "Increased";
+}
+else if (balance < openingBalance)
+{
+    balanceStatus = "Decreased";
+}
+
+Console.WriteLine();
+Console.WriteLine("===== SESSION SUMMARY =====");
+Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+Console.WriteLine($"Final balance   : {balance:N2} EGP");
+Console.WriteLine($"Balance status  : {balanceStatus}");
