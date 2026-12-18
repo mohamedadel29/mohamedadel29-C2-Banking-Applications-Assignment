@@ -8,7 +8,9 @@ decimal minWithdrawal = 100m;
 decimal maxWithdrawal = 5000m;
 int notes200 = 20;
 int notes100 = 30;
+decimal maxDeposit = 20000m;
 decimal totalWithdrawn = 0m;
+decimal totalDeposited = 0m;
 
 // ========== 1.1 AUTHENTICATION ==========
 int attemptsLeft = 3;
@@ -106,7 +108,60 @@ while (running)
     }
     else if (choice == "3")
     {
-        Console.WriteLine("Deposit is not available yet.");
+        Console.Write("How many banknotes do you want to deposit? ");
+        string? countText = Console.ReadLine();
+
+        if (!int.TryParse(countText, out int noteCount) || noteCount <= 0)
+        {
+            Console.WriteLine("Invalid number of banknotes. No deposit was made.");
+        }
+        else
+        {
+            decimal depositTotal = 0m;
+            int accepted200 = 0;
+            int accepted100 = 0;
+
+            for (int i = 1; i <= noteCount; i++)
+            {
+                Console.Write($"Banknote {i}: ");
+                string? noteText = Console.ReadLine();
+
+                if (!decimal.TryParse(noteText, out decimal noteValue) || (noteValue != 100m && noteValue != 200m))
+                {
+                    Console.WriteLine("Rejected: only 100 and 200 EGP are accepted.");
+                }
+                else if (depositTotal + noteValue > maxDeposit)
+                {
+                    Console.WriteLine("Deposit limit reached. No more banknotes will be taken.");
+                    break;
+                }
+                else
+                {
+                    depositTotal += noteValue;
+                    if (noteValue == 200m)
+                    {
+                        accepted200++;
+                    }
+                    else
+                    {
+                        accepted100++;
+                    }
+                }
+            }
+
+            if (depositTotal > 0)
+            {
+                balance += depositTotal;
+                totalDeposited += depositTotal;
+                notes200 += accepted200;
+                notes100 += accepted100;
+                Console.WriteLine($"Deposit accepted: {depositTotal:N2} EGP");
+            }
+            else
+            {
+                Console.WriteLine("No deposit was made.");
+            }
+        }
     }
     else if (choice == "4")
     {
