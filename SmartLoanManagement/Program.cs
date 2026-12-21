@@ -187,11 +187,63 @@ if (isValid)
     decimal updatedDebtRatio = totalDebtAfter / monthlyIncome * 100;
     decimal remainingIncome = monthlyIncome - monthlyExpenses - totalDebtAfter;
 
-    // temporary output for story 2.3
-    Console.WriteLine($"Installment  flat {flatInstallment:N2}  reducing {reducingInstallment:N2}  difference {installmentDifference:N2}");
-    Console.WriteLine($"Interest     flat {flatInterest:N2}  reducing {reducingInterest:N2}  difference {interestDifference:N2}");
-    Console.WriteLine($"Repayment    flat {flatTotal:N2}  reducing {reducingTotal:N2}  difference {totalDifference:N2}");
-    Console.WriteLine($"Lower total cost: {lowerCostPlan}");
+    // ========== 2.4 ELIGIBILITY AND RISK ==========
+    string rejectionReasons = "";
+
+    if (age < 21 || age > 60)
+    {
+        rejectionReasons += "  - Customer age must be between 21 and 60 years.\n";
+    }
+    if (monthlyIncome < 5000m)
+    {
+        rejectionReasons += "  - Monthly net income must be at least 5,000.00 EGP.\n";
+    }
+    if (employmentMonths < 6)
+    {
+        rejectionReasons += "  - Employment duration must be at least 6 completed months.\n";
+    }
+    if (durationMonths < 6 || durationMonths > 60)
+    {
+        rejectionReasons += "  - Financing duration must be between 6 and 60 months.\n";
+    }
+    if (requestedAmount > 500000m)
+    {
+        rejectionReasons += "  - Requested financing amount must not exceed 500,000.00 EGP.\n";
+    }
+    if (updatedDebtRatio > 40)
+    {
+        rejectionReasons += "  - Updated debt-to-income ratio must not exceed 40.00%.\n";
+    }
+    if (remainingIncome < 2000m)
+    {
+        rejectionReasons += "  - Remaining monthly income must be at least 2,000.00 EGP.\n";
+    }
+
+    bool isApproved = rejectionReasons == "";
+    string decision = "REJECTED";
+    if (isApproved)
+    {
+        decision = "APPROVED";
+    }
+
+    string riskLevel = "Unacceptable Risk";
+    if (updatedDebtRatio <= 20)
+    {
+        riskLevel = "Low Risk";
+    }
+    else if (updatedDebtRatio <= 30)
+    {
+        riskLevel = "Medium Risk";
+    }
+    else if (updatedDebtRatio <= 40)
+    {
+        riskLevel = "High Risk";
+    }
+
+    // temporary output for story 2.4
+    Console.WriteLine($"Risk: {riskLevel}");
+    Console.WriteLine($"Decision: {decision}");
+    Console.Write(rejectionReasons);
 }
 else
 {
