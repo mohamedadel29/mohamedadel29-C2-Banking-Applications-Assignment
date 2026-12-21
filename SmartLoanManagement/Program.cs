@@ -118,12 +118,36 @@ if (isValid)
         employmentMonths--;
     }
 
-    // temporary output for story 2.1
-    Console.WriteLine($"Reference: {customerReference}");
-    Console.WriteLine($"Name: {fullName}");
-    Console.WriteLine($"National ID: {maskedNationalId}");
-    Console.WriteLine($"Email: {email} ({emailProvider})");
-    Console.WriteLine($"Age: {age} years, employment: {employmentMonths} months");
+    // ========== 2.3 PLANS: REDUCING BALANCE INSTALLMENT ==========
+    decimal monthlyRate = annualRate / 100m / 12m;
+    decimal reducingInstallment;
+    if (annualRate == 0)
+    {
+        reducingInstallment = Math.Round(requestedAmount / durationMonths, 2, MidpointRounding.AwayFromZero);
+    }
+    else
+    {
+        decimal growth = 1m;
+        for (int month = 1; month <= durationMonths; month++)
+        {
+            growth *= 1 + monthlyRate;
+        }
+        reducingInstallment = Math.Round(requestedAmount * monthlyRate * growth / (growth - 1), 2, MidpointRounding.AwayFromZero);
+    }
+
+    // ========== 2.2 FINANCIAL ASSESSMENT ==========
+    decimal disposableBefore = monthlyIncome - monthlyExpenses - existingDebt;
+    decimal currentDebtRatio = existingDebt / monthlyIncome * 100;
+    decimal totalDebtAfter = existingDebt + reducingInstallment;
+    decimal updatedDebtRatio = totalDebtAfter / monthlyIncome * 100;
+    decimal remainingIncome = monthlyIncome - monthlyExpenses - totalDebtAfter;
+
+    // temporary output for story 2.2
+    Console.WriteLine($"Disposable income before financing: {disposableBefore:N2}");
+    Console.WriteLine($"Current debt ratio: {currentDebtRatio:N2}%");
+    Console.WriteLine($"Total monthly debt after financing: {totalDebtAfter:N2}");
+    Console.WriteLine($"Updated debt ratio: {updatedDebtRatio:N2}%");
+    Console.WriteLine($"Remaining monthly income: {remainingIncome:N2}");
 }
 else
 {
