@@ -240,10 +240,11 @@ if (isValid)
         riskLevel = "High Risk";
     }
 
-    // temporary output for story 2.4
-    Console.WriteLine($"Risk: {riskLevel}");
-    Console.WriteLine($"Decision: {decision}");
-    Console.Write(rejectionReasons);
+    // temporary output for story 2.5
+    if (isApproved)
+    {
+        Console.Write(scheduleText);
+    }
 }
 else
 {
