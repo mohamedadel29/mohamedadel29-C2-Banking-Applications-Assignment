@@ -240,11 +240,72 @@ if (isValid)
         riskLevel = "High Risk";
     }
 
-    // temporary output for story 2.5
+    // ========== 2.6 FINAL FINANCING REPORT ==========
+    string doubleLine = new string('=', 94);
+    string singleLine = new string('-', 94);
+
+    Console.WriteLine(doubleLine);
+    Console.WriteLine("SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+    Console.WriteLine(doubleLine);
+    Console.WriteLine($"{"Customer Reference",-36}: {customerReference}");
+    Console.WriteLine($"{"Application Date",-36}: {applicationDate:dd/MM/yyyy}");
+    Console.WriteLine(singleLine);
+
+    Console.WriteLine("CUSTOMER PROFILE");
+    Console.WriteLine($"{"Full Name",-36}: {fullName}");
+    Console.WriteLine($"{"National ID",-36}: {maskedNationalId}");
+    Console.WriteLine($"{"Email",-36}: {email}");
+    Console.WriteLine($"{"Email Provider",-36}: {emailProvider}");
+    Console.WriteLine($"{"Date of Birth",-36}: {birthDate:dd/MM/yyyy}");
+    Console.WriteLine($"{"Age",-36}: {age} years");
+    Console.WriteLine($"{"Employment Start Date",-36}: {employmentStartDate:dd/MM/yyyy}");
+    Console.WriteLine($"{"Employment Duration",-36}: {employmentMonths} months");
+    Console.WriteLine(singleLine);
+
+    Console.WriteLine("REQUESTED FINANCING");
+    Console.WriteLine($"{"Financing Amount",-36}: {requestedAmount:N2} EGP");
+    Console.WriteLine($"{"Financing Duration",-36}: {durationMonths} months");
+    Console.WriteLine($"{"Annual Interest Rate",-36}: {annualRate:N2}%");
+    Console.WriteLine(singleLine);
+
+    Console.WriteLine("FINANCIAL POSITION");
+    Console.WriteLine($"{"Monthly Net Income",-36}: {monthlyIncome:N2} EGP");
+    Console.WriteLine($"{"Monthly Living Expenses",-36}: {monthlyExpenses:N2} EGP");
+    Console.WriteLine($"{"Existing Monthly Debt Payments",-36}: {existingDebt:N2} EGP");
+    Console.WriteLine($"{"Disposable Income Before Financing",-36}: {disposableBefore:N2} EGP");
+    Console.WriteLine($"{"Current Debt-to-Income Ratio",-36}: {currentDebtRatio:N2}%");
+    Console.WriteLine($"{"Total Monthly Debt After Financing",-36}: {totalDebtAfter:N2} EGP");
+    Console.WriteLine($"{"Updated Debt-to-Income Ratio",-36}: {updatedDebtRatio:N2}%");
+    Console.WriteLine($"{"Remaining Monthly Income",-36}: {remainingIncome:N2} EGP");
+    Console.WriteLine(singleLine);
+
+    Console.WriteLine("FINANCING PLANS COMPARISON");
+    Console.WriteLine($"{"EGP",-24}{"Flat Interest",18}{"Reducing Balance",20}{"Difference",16}");
+    Console.WriteLine($"{"Monthly Installment",-24}{flatInstallment,18:N2}{reducingInstallment,20:N2}{installmentDifference,16:N2}");
+    Console.WriteLine($"{"Total Interest",-24}{flatInterest,18:N2}{reducingInterest,20:N2}{interestDifference,16:N2}");
+    Console.WriteLine($"{"Total Repayment",-24}{flatTotal,18:N2}{reducingTotal,20:N2}{totalDifference,16:N2}");
+    Console.WriteLine($"{"Lower Total Cost",-36}: {lowerCostPlan}");
+    Console.WriteLine(singleLine);
+
+    Console.WriteLine("RISK AND ELIGIBILITY");
+    Console.WriteLine($"{"Risk Classification",-36}: {riskLevel}");
+    Console.WriteLine($"{"Application Decision",-36}: {decision}");
     if (isApproved)
     {
+        Console.WriteLine($"{"First Payment Date",-36}: {applicationDate.AddMonths(1):dd/MM/yyyy}");
+        Console.WriteLine($"{"Final Payment Date",-36}: {applicationDate.AddMonths(durationMonths):dd/MM/yyyy}");
+        Console.WriteLine(singleLine);
+
+        Console.WriteLine("MONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+        Console.WriteLine($"{"No.",4}  {"Due Date",-10}  {"Opening Balance",16}  {"Payment",12}  {"Interest",12}  {"Principal",12}  {"Closing Balance",16}");
         Console.Write(scheduleText);
     }
+    else
+    {
+        Console.WriteLine("Rejection Reasons :");
+        Console.Write(rejectionReasons);
+    }
+    Console.WriteLine(doubleLine);
 }
 else
 {
