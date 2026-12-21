@@ -135,6 +135,51 @@ if (isValid)
         reducingInstallment = Math.Round(requestedAmount * monthlyRate * growth / (growth - 1), 2, MidpointRounding.AwayFromZero);
     }
 
+    // ========== 2.3 PLANS: FLAT INTEREST ==========
+    decimal flatInterest = Math.Round(requestedAmount * annualRate * durationMonths / 1200m, 2, MidpointRounding.AwayFromZero);
+    decimal flatTotal = requestedAmount + flatInterest;
+    decimal flatInstallment = Math.Round(flatTotal / durationMonths, 2, MidpointRounding.AwayFromZero);
+
+    // ========== 2.3 / 2.5 PLANS: REDUCING BALANCE SCHEDULE ==========
+    decimal openingBalance = requestedAmount;
+    decimal reducingInterest = 0m;
+    decimal lastPayment = 0m;
+    string scheduleText = "";
+
+    for (int month = 1; month <= durationMonths; month++)
+    {
+        decimal interest = Math.Round(openingBalance * monthlyRate, 2, MidpointRounding.AwayFromZero);
+        decimal payment = reducingInstallment;
+        if (month == durationMonths)
+        {
+            payment = openingBalance + interest;
+            lastPayment = payment;
+        }
+        decimal principal = payment - interest;
+        decimal closingBalance = openingBalance - principal;
+        DateTime dueDate = applicationDate.AddMonths(month);
+
+        scheduleText += $"{month,4}  {dueDate:dd/MM/yyyy}  {openingBalance,16:N2}  {payment,12:N2}  {interest,12:N2}  {principal,12:N2}  {closingBalance,16:N2}\n";
+
+        reducingInterest += interest;
+        openingBalance = closingBalance;
+    }
+    decimal reducingTotal = requestedAmount + reducingInterest;
+
+    decimal installmentDifference = Math.Abs(flatInstallment - reducingInstallment);
+    decimal interestDifference = Math.Abs(flatInterest - reducingInterest);
+    decimal totalDifference = Math.Abs(flatTotal - reducingTotal);
+
+    string lowerCostPlan = "Both plans cost the same";
+    if (flatTotal < reducingTotal)
+    {
+        lowerCostPlan = "Flat Interest";
+    }
+    else if (reducingTotal < flatTotal)
+    {
+        lowerCostPlan = "Reducing Balance";
+    }
+
     // ========== 2.2 FINANCIAL ASSESSMENT ==========
     decimal disposableBefore = monthlyIncome - monthlyExpenses - existingDebt;
     decimal currentDebtRatio = existingDebt / monthlyIncome * 100;
@@ -142,12 +187,11 @@ if (isValid)
     decimal updatedDebtRatio = totalDebtAfter / monthlyIncome * 100;
     decimal remainingIncome = monthlyIncome - monthlyExpenses - totalDebtAfter;
 
-    // temporary output for story 2.2
-    Console.WriteLine($"Disposable income before financing: {disposableBefore:N2}");
-    Console.WriteLine($"Current debt ratio: {currentDebtRatio:N2}%");
-    Console.WriteLine($"Total monthly debt after financing: {totalDebtAfter:N2}");
-    Console.WriteLine($"Updated debt ratio: {updatedDebtRatio:N2}%");
-    Console.WriteLine($"Remaining monthly income: {remainingIncome:N2}");
+    // temporary output for story 2.3
+    Console.WriteLine($"Installment  flat {flatInstallment:N2}  reducing {reducingInstallment:N2}  difference {installmentDifference:N2}");
+    Console.WriteLine($"Interest     flat {flatInterest:N2}  reducing {reducingInterest:N2}  difference {interestDifference:N2}");
+    Console.WriteLine($"Repayment    flat {flatTotal:N2}  reducing {reducingTotal:N2}  difference {totalDifference:N2}");
+    Console.WriteLine($"Lower total cost: {lowerCostPlan}");
 }
 else
 {
